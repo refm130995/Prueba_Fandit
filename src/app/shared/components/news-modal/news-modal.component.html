@@ -1,0 +1,129 @@
+<div class="news-modal" [ngStyle]="{
+    '--main-color': accentColor,
+    '--btn-text-color': '#111',
+    '--home-gray': 'rgba(0,0,0,0.12)'
+  }">
+    <button type="button" class="news-modal__close" aria-label="Cerrar" (click)="close()">
+        <span aria-hidden="true">&times;</span>
+    </button>
+
+    <ng-container *ngIf="!loading && !loadError; else stateTpl">
+        <ng-container *ngIf="view === 'intro'; else wizardTpl">
+            <div class="news-modal__presentation" *ngIf="intro as i">
+                <div class="news-modal__info">
+                    <h2 class="news-modal__title">{{ i.title }}</h2>
+                    <p class="news-modal__lead">{{ i.body }}</p>
+                </div>
+
+                <div class="news-modal__media">
+                    <img class="news-modal__intro-image" loading="lazy" [src]="i.imageUrl" [alt]="i.title" />
+                    <a class="news-modal__cta_intro" role="button" (click)="startWizard()">
+                        {{ i.nextLabel || 'Siguiente' }}
+                    </a>
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-template #wizardTpl>
+            <div class="news-modal__slider">
+                <aside class="news-modal__options">
+                    <h2 class="news-modal__options-title">Novedades</h2>
+
+                    <div class="news-modal__options-list">
+                        <span class="news-modal__option" *ngFor="let item of pages; let i = index"
+                            [class.is-active]="i === selectedIndex" (click)="select(i)" role="button" tabindex="0">
+                            {{ item.menuLabel }}
+                        </span>
+                    </div>
+                </aside>
+
+                <section class="news-modal__slide" *ngIf="page as p">
+                    <img class="news-modal__image" loading="lazy" [src]="p.imageUrl" [alt]="p.title" />
+
+                    <div class="news-modal__desc">
+                        <h3 class="news-modal__desc-title">{{ p.title }}</h3>
+
+                        <ng-container [ngSwitch]="sectionsLayout">
+                            <div *ngSwitchCase="'split'" class="news-modal__sections news-modal__sections--split">
+                                <div class="news-modal__split-left" *ngIf="leftSection as s">
+                                    <h5 class="news-modal__section-title" *ngIf="s.title">
+                                        {{ s.title }}
+                                    </h5>
+
+                                    <div class="news-modal__section-body" *ngIf="s.isHtml; else leftText"
+                                        [innerHTML]="s.body | safeNewsHtml"></div>
+                                    <ng-template #leftText>
+                                        <div class="news-modal__section-body">{{ s.body }}</div>
+                                    </ng-template>
+                                </div>
+
+                                <div class="news-modal__split-right">
+                                    <div class="news-modal__section" *ngFor="let s of rightSections">
+                                        <h5 class="news-modal__section-title" *ngIf="s.title">
+                                            {{ s.title }}
+                                        </h5>
+
+                                        <div class="news-modal__section-body" *ngIf="s.isHtml; else rightText"
+                                            [innerHTML]="s.body | safeNewsHtml"></div>
+                                        <ng-template #rightText>
+                                            <div class="news-modal__section-body">{{ s.body }}</div>
+                                        </ng-template>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div *ngSwitchDefault class="news-modal__sections">
+                                <ng-container *ngFor="let s of page.sections; let idx = index">
+                                    <div class="news-modal__section" [ngClass]="{
+                      'is-full': page.sections.length === 1,
+                      'is-half': page.sections.length === 2,
+                      'is-third': page.sections.length === 3,
+                      'has-divider':
+                        (page.sections.length) > 1 &&
+                        idx < (page.sections.length) - 1
+                    }">
+                                        <h5 class="news-modal__section-title" *ngIf="s.title">
+                                            {{ s.title }}
+                                        </h5>
+
+                                        <div class="news-modal__section-body" *ngIf="s.isHtml; else gridText"
+                                            [innerHTML]="s.body | safeNewsHtml"></div>
+                                        <ng-template #gridText>
+                                            <div class="news-modal__section-body">{{ s.body }}</div>
+                                        </ng-template>
+                                    </div>
+                                </ng-container>
+                            </div>
+                        </ng-container>
+                    </div>
+
+                    <div class="news-modal__controls">
+                        <button type="button" class="news-modal__back" (click)="prev()" [disabled]="pages.length === 0">
+                            <img src="assets/img/back.svg" alt="" loading="lazy" />
+                            Ver anterior
+                        </button>
+
+                        <button type="button" class="news-modal__cta" (click)="next()" [disabled]="isLast">
+                            Siguiente
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </ng-template>
+    </ng-container>
+
+    <ng-template #stateTpl>
+        <div class="news-modal__state">
+            <div *ngIf="loading" class="text-muted">Cargando novedades…</div>
+            <div *ngIf="!loading && loadError" class="text-danger">
+                No se pudieron cargar las novedades.
+            </div>
+
+            <div class="mt-3">
+                <button type="button" class="btn btn-outline-secondary" (click)="close()">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </ng-template>
+</div>

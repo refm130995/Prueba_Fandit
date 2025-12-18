@@ -1,1 +1,76 @@
-/* You can add global styles to this file, and also import other style files */
+@use "@angular/material" as mat;
+
+@include mat.core();
+
+$primary: mat.define-palette(mat.$indigo-palette, 600);
+$accent: mat.define-palette(mat.$pink-palette, A200);
+$warn: mat.define-palette(mat.$red-palette);
+
+$theme: mat.define-light-theme(
+  (
+    color: (
+      primary: $primary,
+      accent: $accent,
+      warn: $warn,
+    ),
+    typography: mat.define-typography-config(),
+    density: 0,
+  )
+);
+
+@include mat.all-component-themes($theme);
+
+:root {
+  --app-font-sans: system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", "Noto Sans", "Liberation Sans", Arial, sans-serif,
+    "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+html,
+body {
+  font-family: var(--app-font-sans);
+}
+
+.mat-mdc-typography,
+.mat-mdc-button,
+.mat-mdc-raised-button,
+.mat-mdc-outlined-button,
+.mat-mdc-unelevated-button,
+.mat-mdc-dialog-container,
+.mat-mdc-form-field,
+.mat-mdc-input-element {
+  font-family: var(--app-font-sans) !important;
+}
+
+.news-modal-panel .mat-mdc-dialog-surface {
+  padding: 0 !important;
+  border-radius: 16px;
+  overflow: hidden;
+
+  width: min(1000px, 90vw) !important;
+  height: min(609px, 60vh) !important;
+}
+
+.news-modal-panel .mat-mdc-dialog-content {
+  max-height: unset !important;
+}
+
+.mat-dialog-container {
+  padding: 0 !important;
+  border-radius: 16px !important;
+  max-width: 1000px !important;
+}

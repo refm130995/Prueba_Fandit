@@ -1,0 +1,138 @@
+[
+  {
+    "key": "buscador",
+    "menuLabel": "Buscador",
+    "accentColor": "#FFE500",
+    "title": "Mejoramos los filtros del Buscador",
+    "imageUrl": "/assets/img/news-modal-imgs/fandit/buscador-novedades-02.png",
+    "sectionsLayout": "split",
+    "sections": [
+      {
+        "title": null,
+        "isHtml": true,
+        "slot": "left",
+        "body": "<strong>1)</strong> Simplificamos los filtros, dependiendo del tipo de solicitante que selecciones se te habilitarán más o menos opciones en las acciones a llevar a cabo. Si marcas la opción de <strong>Particulares</strong> no te aparecerán las mismas subvenciones que si marcas la opción de <strong>Grandes empresas</strong>."
+      },
+      {
+        "title": null,
+        "isHtml": true,
+        "slot": "right",
+        "body": "<strong>2)</strong> Hemos añadido nuevos filtros: <strong>Comunidades de propietarios</strong> y en Filtros avanzados, <strong>Código postal</strong>."
+      },
+      {
+        "title": null,
+        "isHtml": true,
+        "slot": "right",
+        "body": "<strong>3)</strong> El filtro de Sector económico lo hemos re-organizado, y ahora etiquetamos las subvenciones por grupos de CNAE para que sea más sencillo filtrar."
+      }
+    ]
+  },
+  {
+    "key": "detalle-ayudas",
+    "menuLabel": "Detalle de ayudas",
+    "accentColor": "#FFE500",
+    "title": "Detalle de ayudas",
+    "imageUrl": "/assets/img/news-modal-imgs/fandit/novedades-detalledeayudas.png",
+    "sectionsLayout": "grid",
+    "sections": [
+      {
+        "title": "Doc. Solicitud",
+        "isHtml": false,
+        "slot": null,
+        "body": "Un resumen con los documentos que necesitas para presentar la solicitud. También analizamos la ayuda para decirte el tipo de concurrencia y los criterios de evaluación."
+      },
+      {
+        "title": "Conv. Relacionadas",
+        "isHtml": false,
+        "slot": null,
+        "body": "Este apartado no habría sido posible sin la ayuda de la Inteligencia Artificial. Hemos conseguido relacionar una convocatoria con las convocatorias de años anteriores."
+      },
+      {
+        "title": "BDNS",
+        "isHtml": false,
+        "slot": null,
+        "body": "Ahora os mostramos todos los BDNS asociados a la convocatoria, en muchos casos, más de uno."
+      }
+    ]
+  },
+  {
+    "key": "informes-automaticos",
+    "menuLabel": "Informes Automáticos",
+    "accentColor": "#FFE500",
+    "title": "Informes Personalizados",
+    "imageUrl": "/assets/img/news-modal-imgs/fandit/novedades-informes.png",
+    "sectionsLayout": "grid",
+    "sections": [
+      {
+        "title": null,
+        "isHtml": false,
+        "slot": null,
+        "body": "Le hemos conectado Inteligencia Artificial a nuestra Base de Datos de subvenciones, y ahora podemos generar informes personalizados de subvenciones solo sabiendo el CIF de una empresa. En cuestión de segundos le analizamos el histórico de subvenciones que han recibido y le buscamos la subvenciones que mejor encajan con ellos."
+      }
+    ]
+  },
+  {
+    "key": "alertas",
+    "menuLabel": "Alertas",
+    "accentColor": "#FFE500",
+    "title": "Alertas",
+    "imageUrl": "/assets/img/news-modal-imgs/fandit/novedades-alertas.png",
+    "sectionsLayout": "grid",
+    "sections": [
+      {
+        "title": null,
+        "isHtml": false,
+        "slot": null,
+        "body": "Hemos simplificado las alertas para que puedas crearlas con solo cuatro clicks. Además, si tienes el permiso de Experto, puedes recibir avisos de las Bases Reguladoras, Modificaciones e incluso resoluciones de una subvención, para estar completamente informado."
+      }
+    ]
+  },
+  {
+    "key": "landing",
+    "menuLabel": "Landing",
+    "accentColor": "#FFE500",
+    "title": "Landings",
+    "imageUrl": "/assets/img/news-modal-imgs/fandit/novedades-landing.png",
+    "sectionsLayout": "grid",
+    "sections": [
+      {
+        "title": null,
+        "isHtml": false,
+        "slot": null,
+        "body": "Puedes crear landings web con un formulario de la plantilla que quieras. Así es mucho más sencillo enviar el enlace a tu cliente y que complete la información que necesitas para presentar la ayuda. Se creará un expediente y una ficha de cliente automáticamente."
+      }
+    ]
+  },
+  {
+    "key": "vistas-gestor-solicitante",
+    "menuLabel": "Vistas: Gestor - Solicitante",
+    "accentColor": "#FFE500",
+    "title": "Cambiar de vista",
+    "imageUrl": "/assets/img/news-modal-imgs/fandit/novedades-vistas.png",
+    "sectionsLayout": "grid",
+    "sections": [
+      {
+        "title": null,
+        "isHtml": false,
+        "slot": null,
+        "body": "Ahora separamos a gestor y solicitante, creando una vista específica para cada uno a la que podrás acceder cuando quieras. Dentro de la Vista de Gestor encontraras todas las herramientas y configuraciones para gestionar subvenciones. Desde tu Perfil de gestor hasta Documentación API. La Vista de Solicitante es lo que verá un solicitante con un perfil básico."
+      }
+    ]
+  },
+  {
+    "key": "boton-novedades",
+    "menuLabel": "Botón de Novedades",
+    "accentColor": "#FFE500",
+    "title": "Botón de Novedades",
+    "imageUrl": "/assets/img/news-modal-imgs/fandit/novedades-boton-novedades.png",
+    "sectionsLayout": "grid",
+    "sections": [
+      {
+        "title": null,
+        "isHtml": false,
+        "slot": null,
+        "body": "Por último, podrás ver este pop-up cuando quieras desde el botón de Novedades, en el menú superior en la parte derecha."
+      }
+    ]
+  }
+]

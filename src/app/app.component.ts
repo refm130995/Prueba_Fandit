@@ -1,10 +1,26 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { MatDialog } from '@angular/material/dialog';
+import { NewsModalComponent } from './shared/components/news-modal/news-modal.component';
 
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  styleUrls: ['./app.component.scss']
 })
-export class AppComponent {
-  title = 'fandit-test';
+export class AppComponent implements OnInit {
+  currentYear = new Date().getFullYear();
+  constructor(private dialog: MatDialog) { }
+
+  ngOnInit(): void {
+    this.openNewsModal();
+  }
+
+  openNewsModal(): void {
+    this.dialog.open(NewsModalComponent, {
+      panelClass: 'news-modal-panel',
+      width: '90vw',
+      maxWidth: '1100px',
+      autoFocus: false,
+      restoreFocus: false,
+    });
+  }
 }
